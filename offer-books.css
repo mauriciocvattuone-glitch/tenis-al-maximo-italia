@@ -1,0 +1,169 @@
+/* Floating 3D covers, scoped to the guide offer. */
+.bundle-stage--books {
+  --book-stage-height: clamp(278px, 79vw, 430px);
+  height: var(--book-stage-height);
+  margin: clamp(25px, 6vw, 42px) auto 24px;
+}
+.bundle-stage--books::before {
+  inset: 5% 2% 0;
+  background: radial-gradient(ellipse at 50% 46%, #cce89035, transparent 64%);
+  filter: blur(21px);
+}
+.bundle-stage--books::after {
+  content: "";
+  position: absolute;
+  left: 10%; right: 10%; bottom: 0;
+  height: 12%;
+  background: radial-gradient(ellipse, #00120c86, transparent 70%);
+  filter: blur(7px);
+  z-index: -1;
+}
+.bundle-book {
+  --depth: clamp(7px, 1.9vw, 13px);
+  --turn: 26deg;
+  --tilt: 0deg;
+  --lift: -8px;
+  --drift: 6.4s;
+  --phase: 0s;
+  position: absolute;
+  width: var(--cover-width, 26%);
+  max-width: var(--cover-max, 151px);
+  perspective: 1000px;
+  animation: bundle-book-float var(--drift) ease-in-out var(--phase) infinite;
+}
+.bundle-book__volume {
+  display: block;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--tilt)) rotateX(var(--pitch, 3deg)) rotateY(var(--turn));
+}
+.bundle-book__face {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px 5px 5px 2px;
+  box-shadow: 0 14px 19px #00120c8c, 0 3px 5px #00130d75;
+  backface-visibility: hidden;
+  background: #173d2e;
+}
+.bundle-stage--books .bundle-book__face img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.bundle-book__face::before, .bundle-book__face::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+}
+.bundle-book__face::before {
+  box-shadow: inset 0 0 0 1px #f2f4dd3a;
+  background: linear-gradient(90deg,#00160e50,transparent 8%,transparent 91%,#00100826);
+}
+.bundle-book__face::after {
+  inset: -18%;
+  background: linear-gradient(118deg,transparent 32%,#fff8d000 40%,#fff8d038 48%,#ffffe26b 50%,#fff8d02e 53%,transparent 63%);
+  transform: translateX(-62%);
+  opacity: 0;
+  animation: bundle-book-glint 8.5s ease-in-out var(--phase) infinite;
+}
+.bundle-book__spine, .bundle-book__pages {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: var(--depth);
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+.bundle-book__spine {
+  left: 0;
+  transform: rotateY(90deg);
+  transform-origin: left center;
+  background: linear-gradient(90deg,#0c221a,#31513b 37%,#53704e 70%,#243c2b);
+  border-block: 1px solid #c4da9477;
+  border-radius: 2px 0 0 2px;
+  box-shadow: inset 1px 0 #d8e5c45c;
+}
+.bundle-book__pages {
+  right: 0;
+  transform: rotateY(-90deg);
+  transform-origin: right center;
+  background: repeating-linear-gradient(90deg,#e8e1c7 0 1px,#bfb396 2px,#e4ddc4 3px);
+  border-block: 2px solid #547058;
+}
+.bundle-book--guide {
+  --cover-width: 47%;
+  --cover-max: 242px;
+  --turn: -10deg;
+  --pitch: 15deg;
+  --tilt: -2deg;
+  left: 50%; margin-left: max(-23.5%, -121px); top: 8%; z-index: 4;
+}
+.bundle-book--one {
+  --turn: -17deg; --tilt: -9deg; --drift: 7.3s; --phase: -1.8s;
+  left: 2%; top: 32%; z-index: 2;
+}
+.bundle-book--two {
+  --turn: 15deg; --tilt: 8deg; --drift: 7s; --phase: -3.1s;
+  right: 2%; top: 6%; z-index: 1;
+}
+.bundle-book--three {
+  --turn: -15deg; --tilt: 7deg; --drift: 7.8s; --phase: -4.2s;
+  right: 12%; bottom: 6%; z-index: 2;
+}
+@keyframes bundle-book-float {
+  0%, 100% {transform: translateY(0)}
+  50% {transform: translateY(var(--lift))}
+}
+@keyframes bundle-book-glint {
+  0%, 18% {transform: translateX(-62%);opacity:0}
+  28% {opacity:.62}
+  41%, 100% {transform:translateX(62%);opacity:0}
+}
+@media (max-width:539px) {
+  .bundle-stage.bundle-stage--books {height: clamp(238px, 79vw, 325px)}
+  .bundle-book {--lift: -5px}
+  .bundle-book--guide {top: 7%}
+  .bundle-book--three {right: 4%; bottom: 10%}
+}
+@media (prefers-reduced-motion: reduce) {
+  .bundle-book, .bundle-book__face::after {animation:none}
+  .bundle-book__face::after {transform:none;opacity:.20}
+}
+
+/* Same subtle highlight on the original bonus cards, without changing their hover lift. */
+.bonus-art::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  left: 50%;
+  top: calc(50% + 13px);
+  width: min(210px, calc(100% - 56px));
+  aspect-ratio: 2 / 3;
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+  transition: transform .25s;
+  background: linear-gradient(116deg, transparent 36%, #fffbe700 44%, #fffbe732 50%, #fffbe70d 54%, transparent 62%) 135% 0 / 275% 100%;
+  animation: bonus-cover-glint 9s ease-in-out infinite;
+}
+.bonus-card:nth-child(2) .bonus-art::after { animation-delay: -3s; }
+.bonus-card:nth-child(3) .bonus-art::after { animation-delay: -6s; }
+.bonus-card:hover .bonus-art::after { transform: translate(-50%, calc(-50% - 4px)); }
+@media (min-width:900px) {
+  .bonus-art::after {width: min(190px, calc(100% - 56px));}
+}
+@keyframes bonus-cover-glint {
+  0%, 53% {background-position:135% 0; opacity:0}
+  61% {opacity:.79}
+  78%, 100% {background-position:-45% 0; opacity:0}
+}
+@media (prefers-reduced-motion: reduce) {
+  .bonus-art::after { animation: none; opacity: 0; transition: none; }
+}

@@ -43,9 +43,41 @@
     if (videoObserver) videoObserver.observe(video);
     else if (visible(video)) playVideo(video);
   };
-  $('#loops').innerHTML = config.loopVideos.map((media, index) => `<article class="loop-card"><div class="loop-media"><video class="loop-video" data-src="${esc(safeUrl(media.src))}" ${media.poster ? `poster="${esc(safeUrl(media.poster))}"` : ''} autoplay muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="${esc(config.loopTitles[index])}"></video></div><h3>${esc(config.loopTitles[index])}</h3></article>`).join('');
-  $$('.loop-video').forEach(observeVideo);
+  $('#loops').innerHTML = config.loopVideos.map((media, index) => `<article class="loop-card"><div class="loop-media"><video class="loop-video" data-src="${esc(safeUrl(media.src))}" ${media.poster ? `poster="${esc(safeUrl(media.poster))}"` : ''} muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="${esc(config.loopTitles[index])}"></video></div><h3>${esc(config.loopTitles[index])}</h3></article>`).join('');
   const loops = $('#loops');
+  const shortClips = $$('.loop-video');
+  if (videoObserver) {
+    let carouselVisible = false;
+    const syncClips = () => {
+      if (carouselVisible && canAutoPlay()) shortClips.forEach(playVideo);
+      else shortClips.forEach(video => video.pause());
+    };
+    const carouselObserver = new IntersectionObserver(([entry]) => {
+      carouselVisible = entry.isIntersecting;
+      syncClips();
+    });
+    carouselObserver.observe(loops);
+    const slideObserver = new IntersectionObserver(entries => entries.forEach(({target, isIntersecting}) => {
+      // Retry a clip when it comes into view; mobile browsers can defer offscreen playback.
+      if (isIntersecting && carouselVisible && canAutoPlay()) playVideo(target);
+    }));
+    shortClips.forEach(video => slideObserver.observe(video));
+    document.addEventListener('visibilitychange', syncClips);
+    if (!navigator.connection?.saveData) {
+      const warmClips = new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting || document.hidden) return;
+        shortClips.forEach(video => {
+          if (video.hasAttribute('src') || !video.dataset.src) return;
+          video.preload = 'auto';
+          video.src = video.dataset.src;
+        });
+        observer.disconnect();
+      }, {rootMargin: '0px 0px 500px 0px'});
+      warmClips.observe(loops);
+    }
+  } else {
+    shortClips.forEach(observeVideo);
+  }
   const loopPrev = $('#loop-prev');
   const loopNext = $('#loop-next');
   const loopStep = () => loops.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(loops).columnGap || '16');

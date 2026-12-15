@@ -17,58 +17,58 @@ window.TENNIS_CONFIG = {
     "policyUrl": ""
   },
   "assets": {
-    "guide": "assets/guia.jpg",
-    "bonus1": "assets/bono-1.jpg",
-    "bonus2": "assets/bono-2.jpg",
-    "bonus3": "assets/bono-3.jpg",
-    "before": "assets/antes-usuario.jpg",
-    "after": "assets/despues-usuario.jpg",
-    "closing": "assets/cierre-plan.jpg"
+    "guide": "assets/guia.webp",
+    "bonus1": "assets/bono-1.webp",
+    "bonus2": "assets/bono-2.webp",
+    "bonus3": "assets/bono-3.webp",
+    "before": "assets/antes-usuario.webp",
+    "after": "assets/despues-usuario.webp",
+    "closing": "assets/cierre-plan.webp"
   },
   "heroPoster": "assets/guia-video-poster.jpg?v=it-23oct",
   "loopVideos": [
     {
       "src": "assets/video/loop-1.mp4",
-      "poster": "",
+      "poster": "assets/video/loop-1-poster.webp",
       "aspectRatio": "9 / 16"
     },
     {
       "src": "assets/video/loop-2.mp4",
-      "poster": "",
+      "poster": "assets/video/loop-2-poster.webp",
       "aspectRatio": "9 / 16"
     },
     {
       "src": "assets/video/loop-3.mp4",
-      "poster": "",
+      "poster": "assets/video/loop-3-poster.webp",
       "aspectRatio": "9 / 16"
     },
     {
       "src": "assets/video/loop-4.mp4",
-      "poster": "",
+      "poster": "assets/video/loop-4-poster.webp",
       "aspectRatio": "9 / 16"
     }
   ],
   "mockups": [
     {
-      "image": "assets/mockup-portada.jpg",
+      "image": "assets/mockup-portada.webp",
       "title": "Decidi con più informazioni",
       "body": "Prima di colpire, impara a leggere la tua posizione, la palla, l'avversario, il punteggio e le opzioni disponibili.",
       "alt": "Presentazione della copertina della guida di tennis su un tavolo"
     },
     {
-      "image": "assets/mockup-tablet.jpg",
+      "image": "assets/mockup-tablet.webp",
       "title": "Leggi la situazione",
       "body": "La tua posizione e il tempo a disposizione cambiano l’obiettivo del colpo. La stessa palla non richiede sempre la stessa risposta.",
       "alt": "Una persona legge su un tablet le sei variabili da valutare prima di colpire"
     },
     {
-      "image": "assets/mockup-principios.jpg",
+      "image": "assets/mockup-principios.webp",
       "title": "Riconosci quando attaccare",
       "body": "Individua la palla favorevole, crea spazio e metti pressione senza trasformare ogni occasione in un colpo ad alto rischio.",
       "alt": "Pagine aperte sui principi tattici e sulla costanza"
     },
     {
-      "image": "assets/mockup-ataque.jpg",
+      "image": "assets/mockup-ataque.webp",
       "title": "Costruisci prima di chiudere",
       "body": "Usa l’incrociato per spostare l’avversario, riconosci la palla favorevole e attacca quando si apre lo spazio.",
       "alt": "Una persona ripassa e annota la sezione dedicata all’attacco"
