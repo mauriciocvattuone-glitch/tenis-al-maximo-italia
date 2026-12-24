@@ -190,7 +190,12 @@
   $$('[data-price]').forEach(el => { el.textContent = price; });
   const checkout = safeUrl(config.checkoutUrl, true);
   $$('[data-checkout]').forEach(link => {
-    if (checkout) { link.href = checkout; return; }
+    if (checkout) {
+      link.href = typeof window.tennisCheckoutWithAttribution === 'function'
+        ? window.tennisCheckoutWithAttribution(checkout, link.href)
+        : checkout;
+      return;
+    }
     link.removeAttribute('href');
     link.addEventListener('click', event => {
       event.preventDefault();
